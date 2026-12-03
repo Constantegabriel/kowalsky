@@ -2,14 +2,14 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { FileInput, LayoutDashboard, Menu, Package, ScanLine } from "lucide-react";
+import { LayoutDashboard, Menu, Package, ScanLine, Wallet } from "lucide-react";
 import { cn } from "./ui";
 
 const items = [
   { href: "/", label: "Início", icon: LayoutDashboard },
   { href: "/produtos", label: "Produtos", icon: Package },
   { href: "/pdv", label: "Caixa", icon: ScanLine, destaque: true },
-  { href: "/entrada", label: "Entrada NF", icon: FileInput },
+  { href: "/financeiro", label: "Financeiro", icon: Wallet },
   { href: "/mais", label: "Mais", icon: Menu },
 ];
 

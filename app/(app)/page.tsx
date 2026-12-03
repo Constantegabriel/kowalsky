@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { AlertTriangle, Boxes, CircleDollarSign, PackagePlus, ScanLine, ShoppingCart, TrendingUp } from "lucide-react";
+import { AlertTriangle, Boxes, CircleDollarSign, PackagePlus, ScanLine, ShoppingCart, TrendingUp, Wallet } from "lucide-react";
 import { createClient } from "@/lib/supabase/server";
 import { formatBRL, formatQtd, num } from "@/lib/format";
 import type { EstoqueBaixo, ResumoEstoque } from "@/lib/types";
@@ -30,7 +30,7 @@ export default async function DashboardPage() {
         )}
 
         <Link href="/pdv" className={cn(btn.base, btn.primary, "h-20 w-full text-xl")}>
-          <ScanLine className="size-8" /> Bipar produto / Abrir caixa
+          <ScanLine className="size-8" /> Abrir caixa / Nova venda
         </Link>
 
         <div className="grid grid-cols-2 gap-3">
@@ -75,9 +75,14 @@ export default async function DashboardPage() {
           )}
         </Card>
 
-        <Link href="/produtos/novo" className={cn(btn.base, btn.secondary, btn.lg, "w-full")}>
-          <PackagePlus className="size-6" /> Cadastrar produto
-        </Link>
+        <div className="grid grid-cols-2 gap-3">
+          <Link href="/financeiro" className={cn(btn.base, btn.dark, "h-14 px-3 text-base")}>
+            <Wallet className="size-6" /> Financeiro
+          </Link>
+          <Link href="/produtos/novo" className={cn(btn.base, btn.secondary, "h-14 px-3 text-base")}>
+            <PackagePlus className="size-6" /> Novo produto
+          </Link>
+        </div>
       </main>
     </>
   );

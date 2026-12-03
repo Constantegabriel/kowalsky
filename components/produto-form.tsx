@@ -214,6 +214,46 @@ export function ProdutoForm({ produto, codigoInicial }: Props) {
       </Card>
 
       <Card className="space-y-4">
+        <h2 className="text-lg font-bold">Preços {fracionado ? `(por ${unidade})` : ""}</h2>
+        <div className="grid grid-cols-2 gap-3">
+          <Field label="Preço de custo (R$)" hint="Quanto você paga">
+            <input
+              value={custo}
+              onChange={(e) => aoMudarCusto(e.target.value)}
+              inputMode="decimal"
+              placeholder="0,00"
+              className={cn(inputClass, "h-16 text-2xl font-bold")}
+            />
+          </Field>
+          <Field label="Preço de venda (R$)" hint="Quanto o cliente paga">
+            <input
+              value={venda}
+              onChange={(e) => aoMudarVenda(e.target.value)}
+              inputMode="decimal"
+              placeholder="0,00"
+              className={cn(inputClass, "h-16 text-2xl font-bold")}
+              required
+            />
+          </Field>
+        </div>
+        <Field label="Margem (%)" hint="Opcional: digite a margem para calcular o preço de venda automaticamente.">
+          <input value={margem} onChange={(e) => aoMudarMargem(e.target.value)} inputMode="decimal" placeholder="Ex: 60" className={inputClass} />
+        </Field>
+        {(() => {
+          const c = parseDecimal(custo);
+          const v = parseDecimal(venda);
+          if (!(c > 0) || !(v > 0)) return null;
+          const lucro = v - c;
+          return (
+            <div className={cn("rounded-xl p-3 text-base ring-1", lucro >= 0 ? "bg-emerald-50 text-emerald-900 ring-emerald-200" : "bg-red-50 text-red-800 ring-red-200")}>
+              Lucro por {unidade}: <b>{lucro.toLocaleString("pt-BR", { style: "currency", currency: "BRL" })}</b> ·{" "}
+              {((lucro / v) * 100).toLocaleString("pt-BR", { maximumFractionDigits: 1 })}% do preço de venda
+            </div>
+          );
+        })()}
+      </Card>
+
+      <Card className="space-y-4">
         <h2 className="text-lg font-bold">Produto</h2>
         <Field label="Nome / descrição curta">
           <input
@@ -266,28 +306,6 @@ export function ProdutoForm({ produto, codigoInicial }: Props) {
             onChange={(e) => setLocalizacao(e.target.value)}
             placeholder="Corredor 3 · Gaveta 12"
             className={inputClass}
-          />
-        </Field>
-      </Card>
-
-      <Card className="space-y-4">
-        <h2 className="text-lg font-bold">Preço {fracionado ? `(por ${unidade})` : ""}</h2>
-        <div className="grid grid-cols-2 gap-3">
-          <Field label="Custo (R$)">
-            <input value={custo} onChange={(e) => aoMudarCusto(e.target.value)} inputMode="decimal" placeholder="0,00" className={inputClass} />
-          </Field>
-          <Field label="Margem (%)">
-            <input value={margem} onChange={(e) => aoMudarMargem(e.target.value)} inputMode="decimal" placeholder="50" className={inputClass} />
-          </Field>
-        </div>
-        <Field label="Preço de venda (R$)">
-          <input
-            value={venda}
-            onChange={(e) => aoMudarVenda(e.target.value)}
-            inputMode="decimal"
-            placeholder="0,00"
-            className={cn(inputClass, "h-16 text-2xl font-bold")}
-            required
           />
         </Field>
       </Card>

@@ -85,3 +85,34 @@ export function Alert({ kind = "error", children }: { kind?: "error" | "success"
   }[kind];
   return <div className={cn("rounded-xl p-3 text-base ring-1", styles)}>{children}</div>;
 }
+
+/** Painel que sobe da parte de baixo da tela (estilo app nativo). */
+export function Sheet({
+  title,
+  onClose,
+  children,
+}: {
+  title: React.ReactNode;
+  onClose: () => void;
+  children: React.ReactNode;
+}) {
+  return (
+    <div className="fixed inset-0 z-[55] flex flex-col justify-end" role="dialog" aria-modal="true">
+      <button type="button" aria-label="Fechar" onClick={onClose} className="absolute inset-0 bg-black/60" />
+      <div className="pb-safe relative mx-auto flex max-h-[92dvh] w-full max-w-2xl flex-col rounded-t-3xl bg-neutral-100">
+        <div className="flex items-center gap-2 border-b border-neutral-200 px-4 py-3">
+          <div className="min-w-0 flex-1 text-lg font-bold">{title}</div>
+          <button
+            type="button"
+            onClick={onClose}
+            className="grid size-11 place-items-center rounded-full bg-neutral-200 text-xl font-bold active:bg-neutral-300"
+            aria-label="Fechar"
+          >
+            ×
+          </button>
+        </div>
+        <div className="overflow-y-auto p-4">{children}</div>
+      </div>
+    </div>
+  );
+}

@@ -65,3 +65,57 @@ export const UNIDADES: { value: Unidade; label: string; fracionado: boolean }[] 
 ];
 
 export const isFracionado = (u: Unidade) => u === "MT" || u === "KG";
+
+export type FormaPagamento = "DINHEIRO" | "PIX" | "DEBITO" | "CREDITO" | "FIADO";
+
+export const FORMAS_PAGAMENTO: { value: FormaPagamento; label: string }[] = [
+  { value: "DINHEIRO", label: "Dinheiro" },
+  { value: "PIX", label: "PIX" },
+  { value: "DEBITO", label: "Débito" },
+  { value: "CREDITO", label: "Crédito" },
+  { value: "FIADO", label: "Fiado" },
+];
+
+export const labelPagamento = (f: string) => FORMAS_PAGAMENTO.find((x) => x.value === f)?.label ?? f;
+
+export interface ItemVenda {
+  id: string;
+  venda_id: string;
+  produto_id: string | null;
+  codigo: string;
+  nome: string;
+  unidade: Unidade;
+  quantidade: number;
+  preco_unitario: number;
+  preco_custo: number;
+  subtotal: number;
+}
+
+export interface Venda {
+  id: string;
+  numero: number;
+  subtotal: number;
+  desconto: number;
+  total: number;
+  forma_pagamento: string;
+  valor_recebido: number | null;
+  troco: number | null;
+  cliente_nome: string | null;
+  observacao: string | null;
+  status: "FINALIZADA" | "CANCELADA";
+  created_at: string;
+  itens_venda?: ItemVenda[];
+}
+
+export interface ResumoFinanceiro {
+  qtd_vendas: number;
+  qtd_canceladas: number;
+  valor_cancelado: number;
+  bruto: number;
+  descontos: number;
+  faturamento: number;
+  custo: number;
+  por_pagamento: { forma: string; qtd: number; total: number }[];
+  por_dia: { dia: string; qtd: number; total: number; lucro: number }[];
+  top_produtos: { nome: string; unidade: Unidade; quantidade: number; total: number; lucro: number }[];
+}

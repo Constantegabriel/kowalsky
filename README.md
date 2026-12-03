@@ -14,6 +14,9 @@ Sistema de controle de estoque e PDV para **loja de ferragens e materiais de con
 3. Em **Authentication → Sign In / Providers**, desative *Allow new users to sign up*.
 4. Em **Authentication → Users → Add user**, crie o usuário de cada funcionário (e-mail + senha, marque *Auto Confirm*).
 
+**Atualizações:** se você já rodou o `schema.sql` antes, rode apenas os arquivos novos de
+[`supabase/migrations/`](supabase/migrations) (em ordem). Rodar o `schema.sql` inteiro de novo também funciona.
+
 O script cria:
 
 | Objeto | Para quê |
@@ -26,6 +29,7 @@ O script cria:
 | `movimentar_estoque(...)` | Única forma de alterar o saldo; registra a movimentação |
 | `finalizar_venda(itens, ...)` | Venda atômica: cria venda + itens + baixa do estoque (bloqueia estoque insuficiente e fração em `UN/CX`) |
 | `cancelar_venda(id)` | Estorna os itens ao estoque |
+| `resumo_financeiro(inicio, fim)` | Faturamento, custo, lucro, por forma de pagamento, por dia e mais vendidos |
 | `vw_resumo_estoque`, `vw_estoque_baixo`, `vw_vendas_hoje` | Dashboard |
 
 **Segurança:** RLS ligado em tudo, `anon` não acessa nada; usuários autenticados leem tudo, mas **não conseguem alterar `produtos.estoque` diretamente** nem escrever em vendas/movimentações — só pelas funções acima, que deixam histórico.
@@ -57,7 +61,9 @@ app/
     produtos/novo/          cadastro híbrido (bipar EAN | gerar código interno)
     produtos/[id]/          detalhes, movimentar estoque, edição, histórico
     produtos/[id]/etiqueta  etiqueta QR imprimível (gaveta 50×30 / prateleira 100×50)
-    pdv/  entrada/          próximas etapas (PDV e importador de XML)
+    pdv/                    caixa: busca por nome, câmera, leitor USB/Bluetooth, item avulso, troco, fiado
+    financeiro/             faturamento, lucro, formas de pagamento, gráfico por dia, vendas e cancelamento
+    entrada/                próxima etapa (importador de XML)
   manifest.ts               manifest do PWA
 components/
   barcode-scanner.tsx       leitor html5-qrcode (lanterna, digitação manual, modo contínuo p/ PDV)
@@ -70,4 +76,5 @@ supabase/schema.sql         script do banco
 ## Próximas etapas
 
 - [ ] Importador de XML de NF-e (`<det>/<prod>`: `cEAN`, `xProd`, `qCom`, `vUnCom`)
-- [ ] PDV: bipar → carrinho → modal numérico para `MT/KG` → `finalizar_venda`
+- [x] PDV: busca/bipar → carrinho → teclado numérico para `MT/KG` → `finalizar_venda`
+- [x] Financeiro
