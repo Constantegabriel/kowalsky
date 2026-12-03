@@ -6,13 +6,12 @@ export const metadata: Metadata = { title: "Entrar" };
 
 export default function LoginPage() {
   return (
-    <main className="pt-safe pb-safe flex min-h-dvh flex-col justify-center bg-slate-900 px-5">
+    <main className="pt-safe pb-safe flex min-h-dvh flex-col justify-center bg-black px-5">
       <div className="mx-auto w-full max-w-sm">
         <div className="mb-8 text-center text-white">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/icons/icon-192.png" alt="" className="mx-auto mb-4 size-20 rounded-3xl" />
-          <h1 className="text-3xl font-bold">Kowalsky</h1>
-          <p className="mt-1 text-slate-300">Estoque & Caixa da loja</p>
+          <img src="/logo-horizontal.png" alt="Kowalsky Ferragens e Utilidades" className="mx-auto mb-2 w-72 max-w-full" />
+          <p className="text-neutral-400">Estoque & Caixa</p>
         </div>
         <Suspense>
           <LoginForm />

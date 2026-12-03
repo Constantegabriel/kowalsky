@@ -187,7 +187,7 @@ export function ProdutoForm({ produto, codigoInicial }: Props) {
           }
         >
           <div className="relative">
-            <Barcode className="pointer-events-none absolute top-1/2 left-4 size-5 -translate-y-1/2 text-slate-400" />
+            <Barcode className="pointer-events-none absolute top-1/2 left-4 size-5 -tranneutral-y-1/2 text-neutral-400" />
             <input
               value={codigo}
               onChange={(e) => {
@@ -226,7 +226,7 @@ export function ProdutoForm({ produto, codigoInicial }: Props) {
         </Field>
 
         <div>
-          <span className="mb-1.5 block text-sm font-semibold text-slate-700">Unidade de medida</span>
+          <span className="mb-1.5 block text-sm font-semibold text-neutral-700">Unidade de medida</span>
           <div className="grid grid-cols-4 gap-2">
             {UNIDADES.map((u) => (
               <button
@@ -236,8 +236,8 @@ export function ProdutoForm({ produto, codigoInicial }: Props) {
                 className={cn(
                   "flex h-16 flex-col items-center justify-center rounded-xl text-lg font-bold ring-1",
                   unidade === u.value
-                    ? "bg-brand-600 text-white ring-brand-600"
-                    : "bg-white text-slate-700 ring-slate-300 active:bg-slate-100",
+                    ? "bg-brand-500 text-black ring-brand-500"
+                    : "bg-white text-neutral-700 ring-neutral-300 active:bg-neutral-100",
                 )}
               >
                 {u.value}
@@ -246,7 +246,7 @@ export function ProdutoForm({ produto, codigoInicial }: Props) {
             ))}
           </div>
           {fracionado && (
-            <p className="mt-1 text-sm text-slate-500">
+            <p className="mt-1 text-sm text-neutral-500">
               Vendido fracionado: aceita decimais ({unidade === "KG" ? "ex: 0,250 kg" : "ex: 1,5 m"}). Preço por {unidade}.
             </p>
           )}
@@ -317,7 +317,7 @@ export function ProdutoForm({ produto, codigoInicial }: Props) {
           </Field>
         </div>
         {editando && produto && (
-          <p className="text-sm text-slate-500">
+          <p className="text-sm text-neutral-500">
             Saldo atual: <b>{num(produto.estoque).toLocaleString("pt-BR")} {produto.unidade}</b>. Para alterar o saldo use
             &quot;Movimentar estoque&quot; (fica registrado no histórico).
           </p>
@@ -336,7 +336,7 @@ export function ProdutoForm({ produto, codigoInicial }: Props) {
         {editando && (
           <label className="flex items-center justify-between gap-3">
             <span className="text-base font-semibold">Produto ativo (aparece no caixa)</span>
-            <input type="checkbox" checked={ativo} onChange={(e) => setAtivo(e.target.checked)} className="size-7 accent-brand-600" />
+            <input type="checkbox" checked={ativo} onChange={(e) => setAtivo(e.target.checked)} className="size-7 accent-black" />
           </label>
         )}
       </Card>

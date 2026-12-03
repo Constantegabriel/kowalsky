@@ -50,14 +50,14 @@ export default async function ProdutoPage({ params }: { params: Promise<{ id: st
       <main className="mx-auto max-w-2xl space-y-4 p-4">
         <Card className="grid grid-cols-2 gap-3">
           <div>
-            <p className="text-sm text-slate-500">Em estoque</p>
+            <p className="text-sm text-neutral-500">Em estoque</p>
             <p className={cn("text-2xl font-bold", baixo && "text-red-600")}>{formatQtd(produto.estoque, produto.unidade)}</p>
-            <p className="text-xs text-slate-500">mínimo {formatQtd(produto.estoque_minimo, produto.unidade)}</p>
+            <p className="text-xs text-neutral-500">mínimo {formatQtd(produto.estoque_minimo, produto.unidade)}</p>
           </div>
           <div className="text-right">
-            <p className="text-sm text-slate-500">Preço / {produto.unidade}</p>
+            <p className="text-sm text-neutral-500">Preço / {produto.unidade}</p>
             <p className="text-2xl font-bold">{formatBRL(produto.preco_venda)}</p>
-            <p className="text-xs text-slate-500">custo {formatBRL(produto.preco_custo)}</p>
+            <p className="text-xs text-neutral-500">custo {formatBRL(produto.preco_custo)}</p>
           </div>
         </Card>
 
@@ -71,11 +71,11 @@ export default async function ProdutoPage({ params }: { params: Promise<{ id: st
         <ProdutoForm produto={produto} />
 
         <Card className="p-0">
-          <h2 className="border-b border-slate-100 p-4 text-lg font-bold">Histórico de movimentações</h2>
+          <h2 className="border-b border-neutral-100 p-4 text-lg font-bold">Histórico de movimentações</h2>
           {movimentacoes.length === 0 ? (
-            <p className="p-4 text-slate-500">Sem movimentações.</p>
+            <p className="p-4 text-neutral-500">Sem movimentações.</p>
           ) : (
-            <ul className="divide-y divide-slate-100">
+            <ul className="divide-y divide-neutral-100">
               {movimentacoes.map((m) => {
                 const qtd = num(m.quantidade);
                 const positivo = m.tipo === "ENTRADA" || (m.tipo === "AJUSTE" && qtd >= 0);
@@ -85,7 +85,7 @@ export default async function ProdutoPage({ params }: { params: Promise<{ id: st
                       <p className="font-semibold">
                         {m.tipo === "AJUSTE" ? "Ajuste" : m.tipo === "ENTRADA" ? "Entrada" : "Saída"} · {ORIGEM[m.origem] ?? m.origem}
                       </p>
-                      <p className="truncate text-sm text-slate-500">
+                      <p className="truncate text-sm text-neutral-500">
                         {new Date(m.created_at).toLocaleString("pt-BR", { timeZone: "America/Sao_Paulo" })}
                         {m.observacao ? ` · ${m.observacao}` : ""}
                       </p>
@@ -95,7 +95,7 @@ export default async function ProdutoPage({ params }: { params: Promise<{ id: st
                         {positivo ? "+" : "−"}
                         {formatQtd(Math.abs(qtd), produto.unidade)}
                       </p>
-                      <p className="text-xs text-slate-500">saldo {formatQtd(m.estoque_posterior, produto.unidade)}</p>
+                      <p className="text-xs text-neutral-500">saldo {formatQtd(m.estoque_posterior, produto.unidade)}</p>
                     </div>
                   </li>
                 );

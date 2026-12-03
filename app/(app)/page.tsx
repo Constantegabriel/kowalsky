@@ -21,7 +21,7 @@ export default async function DashboardPage() {
 
   return (
     <>
-      <PageHeader title="Kowalsky" />
+      <PageHeader title="Kowalsky" logo />
       <main className="mx-auto max-w-2xl space-y-4 p-4">
         {erro && (
           <Alert>
@@ -41,7 +41,7 @@ export default async function DashboardPage() {
         </div>
 
         <Card className="p-0">
-          <div className="flex items-center gap-2 border-b border-slate-100 p-4">
+          <div className="flex items-center gap-2 border-b border-neutral-100 p-4">
             <AlertTriangle className="size-6 text-amber-500" />
             <h2 className="flex-1 text-lg font-bold">Estoque mínimo</h2>
             <span className="rounded-full bg-amber-100 px-3 py-1 text-sm font-bold text-amber-800">
@@ -49,15 +49,15 @@ export default async function DashboardPage() {
             </span>
           </div>
           {baixo.length === 0 ? (
-            <p className="p-4 text-slate-500">Nenhum produto abaixo do mínimo. 👍</p>
+            <p className="p-4 text-neutral-500">Nenhum produto abaixo do mínimo. 👍</p>
           ) : (
-            <ul className="divide-y divide-slate-100">
+            <ul className="divide-y divide-neutral-100">
               {baixo.map((p) => (
                 <li key={p.id}>
-                  <Link href={`/produtos/${p.id}`} className="flex items-center gap-3 p-4 active:bg-slate-50">
+                  <Link href={`/produtos/${p.id}`} className="flex items-center gap-3 p-4 active:bg-neutral-50">
                     <div className="min-w-0 flex-1">
                       <p className="truncate font-semibold">{p.nome}</p>
-                      <p className="truncate text-sm text-slate-500">
+                      <p className="truncate text-sm text-neutral-500">
                         {p.codigo}
                         {p.localizacao ? ` · ${p.localizacao}` : ""}
                       </p>
@@ -66,7 +66,7 @@ export default async function DashboardPage() {
                       <p className={cn("font-bold", num(p.estoque) <= 0 ? "text-red-600" : "text-amber-600")}>
                         {formatQtd(p.estoque, p.unidade)}
                       </p>
-                      <p className="text-xs text-slate-500">mín. {formatQtd(p.estoque_minimo, p.unidade)}</p>
+                      <p className="text-xs text-neutral-500">mín. {formatQtd(p.estoque_minimo, p.unidade)}</p>
                     </div>
                   </Link>
                 </li>
@@ -96,10 +96,12 @@ function Stat({
 }) {
   return (
     <Card>
-      <Icon className="mb-2 size-6 text-brand-600" />
-      <p className="text-sm text-slate-500">{label}</p>
+      <span className="mb-2 grid size-10 place-items-center rounded-xl bg-black">
+        <Icon className="size-5 text-brand-500" />
+      </span>
+      <p className="text-sm text-neutral-500">{label}</p>
       <p className="truncate text-xl font-bold">{value}</p>
-      {sub ? <p className="truncate text-xs text-slate-500">{sub}</p> : null}
+      {sub ? <p className="truncate text-xs text-neutral-500">{sub}</p> : null}
     </Card>
   );
 }

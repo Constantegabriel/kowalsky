@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" fill="#000"/>
+  <!-- telhado -->
+  <path d="M28 268 L256 118 L484 268 L470 282 L256 146 L42 282 Z" fill="#DDAD5B"/>
+  <!-- K: haste alta que atravessa o telhado, como na logo -->
+  <rect x="150" y="128" width="58" height="306" fill="#fff"/>
+  <path d="M208 292 L330 196 L412 196 L208 362 Z" fill="#fff"/>
+  <path d="M252 326 L300 288 L422 434 L346 434 Z" fill="#fff"/>
+</svg>

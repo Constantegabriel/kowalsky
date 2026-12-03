@@ -9,7 +9,7 @@ export default function AppError({ error, reset }: { error: Error & { digest?: s
       <Card className="space-y-4 text-center">
         <TriangleAlert className="mx-auto size-12 text-red-500" />
         <h1 className="text-xl font-bold">Algo deu errado</h1>
-        <p className="text-slate-600">
+        <p className="text-neutral-600">
           {error.digest
             ? "Não foi possível carregar os dados do servidor. Verifique a internet e a configuração do Supabase."
             : error.message || "Erro ao carregar a página."}

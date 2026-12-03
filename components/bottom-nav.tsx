@@ -17,7 +17,7 @@ export function BottomNav() {
   const pathname = usePathname();
 
   return (
-    <nav className="pb-safe no-print fixed inset-x-0 bottom-0 z-40 border-t border-slate-200 bg-white/95 backdrop-blur">
+    <nav className="pb-safe no-print fixed inset-x-0 bottom-0 z-40 border-t border-white/10 bg-black">
       <ul className="mx-auto grid h-18 max-w-2xl grid-cols-5">
         {items.map(({ href, label, icon: Icon, destaque }) => {
           const ativo = href === "/" ? pathname === "/" : pathname.startsWith(href);
@@ -27,8 +27,8 @@ export function BottomNav() {
                 <Link
                   href={href}
                   className={cn(
-                    "absolute -top-5 flex size-18 flex-col items-center justify-center rounded-full text-white shadow-lg ring-4 ring-slate-100 active:scale-95",
-                    ativo ? "bg-brand-700" : "bg-brand-600",
+                    "absolute -top-5 flex size-18 flex-col items-center justify-center rounded-full text-black shadow-lg ring-4 ring-black active:scale-95",
+                    ativo ? "bg-brand-400" : "bg-brand-500",
                   )}
                 >
                   <Icon className="size-8" />
@@ -43,7 +43,7 @@ export function BottomNav() {
                 href={href}
                 className={cn(
                   "flex h-full flex-col items-center justify-center gap-0.5 text-xs font-medium",
-                  ativo ? "text-brand-600" : "text-slate-500 active:text-slate-800",
+                  ativo ? "text-brand-500" : "text-neutral-400 active:text-white",
                 )}
               >
                 <Icon className="size-6" strokeWidth={ativo ? 2.5 : 2} />

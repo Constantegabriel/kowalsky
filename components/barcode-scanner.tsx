@@ -216,9 +216,9 @@ export function BarcodeScanner({ onDetected, onClose, title = "Bipar código", c
               inputMode="text"
               autoCapitalize="characters"
               placeholder="Digite o código"
-              className="h-14 min-w-0 flex-1 rounded-xl bg-white px-4 font-mono text-lg text-slate-900 outline-none"
+              className="h-14 min-w-0 flex-1 rounded-xl bg-white px-4 font-mono text-lg text-neutral-900 outline-none"
             />
-            <button type="submit" className="h-14 rounded-xl bg-brand-600 px-5 text-lg font-semibold active:bg-brand-700">
+            <button type="submit" className="h-14 rounded-xl bg-brand-500 px-5 text-lg font-semibold text-black active:bg-brand-600">
               OK
             </button>
           </form>

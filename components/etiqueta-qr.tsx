@@ -22,7 +22,7 @@ export function EtiquetaQr({ produto }: { produto: Produto }) {
 
   const etiqueta = (
     <div
-      className="flex items-center gap-[2mm] overflow-hidden rounded-[1mm] border border-dashed border-slate-400 bg-white p-[2mm] text-black print:border-slate-300"
+      className="flex items-center gap-[2mm] overflow-hidden rounded-[1mm] border border-dashed border-neutral-400 bg-white p-[2mm] text-black print:border-neutral-300"
       style={{ width: t.w, height: t.h, breakInside: "avoid" }}
     >
       <QRCodeSVG value={produto.codigo} size={t.qr} level="M" marginSize={0} className="h-full w-auto shrink-0" />
@@ -54,7 +54,7 @@ export function EtiquetaQr({ produto }: { produto: Produto }) {
               onClick={() => setTamanho(k)}
               className={cn(
                 "h-14 rounded-xl text-sm font-semibold ring-1",
-                tamanho === k ? "bg-slate-900 text-white ring-slate-900" : "bg-white text-slate-700 ring-slate-300",
+                tamanho === k ? "bg-black text-brand-500 ring-black" : "bg-white text-neutral-700 ring-neutral-300",
               )}
             >
               {TAMANHOS[k].label}
@@ -75,12 +75,12 @@ export function EtiquetaQr({ produto }: { produto: Produto }) {
         </div>
         <label className="flex items-center justify-between">
           <span className="font-semibold">Mostrar preço</span>
-          <input type="checkbox" checked={mostrarPreco} onChange={(e) => setMostrarPreco(e.target.checked)} className="size-7 accent-brand-600" />
+          <input type="checkbox" checked={mostrarPreco} onChange={(e) => setMostrarPreco(e.target.checked)} className="size-7 accent-black" />
         </label>
         <button type="button" onClick={() => window.print()} className={cn(btn.base, btn.primary, btn.lg, "w-full")}>
           <Printer className="size-6" /> Imprimir
         </button>
-        <p className="text-sm text-slate-500">
+        <p className="text-sm text-neutral-500">
           Dica: no celular, &quot;Imprimir&quot; também permite salvar em PDF ou enviar para impressora térmica/Bluetooth.
         </p>
       </Card>

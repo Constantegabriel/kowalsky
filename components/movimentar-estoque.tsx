@@ -66,7 +66,7 @@ export function MovimentarEstoque({ produto }: { produto: Produto }) {
               onClick={() => setTipo(value)}
               className={cn(
                 "flex h-16 flex-col items-center justify-center gap-0.5 rounded-xl text-sm font-semibold ring-1",
-                tipo === value ? "bg-slate-900 text-white ring-slate-900" : "bg-white text-slate-700 ring-slate-300",
+                tipo === value ? "bg-black text-brand-500 ring-black" : "bg-white text-neutral-700 ring-neutral-300",
               )}
             >
               <Icon className="size-6" />

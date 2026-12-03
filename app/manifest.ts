@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Kowalsky — Estoque & Caixa",
+    name: "Kowalsky Ferragens — Estoque & Caixa",
     short_name: "Kowalsky",
     description: "Controle de estoque e frente de caixa para loja de ferragens e materiais de construção.",
     lang: "pt-BR",
@@ -10,8 +10,8 @@ export default function manifest(): MetadataRoute.Manifest {
     scope: "/",
     display: "standalone",
     orientation: "portrait",
-    background_color: "#f1f5f9",
-    theme_color: "#ea580c",
+    background_color: "#000000",
+    theme_color: "#000000",
     categories: ["business", "productivity"],
     icons: [
       { src: "/icons/icon-192.png", sizes: "192x192", type: "image/png", purpose: "any" },
