@@ -1,0 +1,78 @@
+import Link from "next/link";
+import { ChevronLeft } from "lucide-react";
+
+export function cn(...classes: (string | false | null | undefined)[]) {
+  return classes.filter(Boolean).join(" ");
+}
+
+export const btn = {
+  base: "inline-flex items-center justify-center gap-2 rounded-2xl font-semibold transition active:scale-[0.98] disabled:opacity-50 disabled:active:scale-100",
+  primary: "bg-brand-600 text-white shadow-sm active:bg-brand-700",
+  secondary: "bg-white text-slate-800 ring-1 ring-slate-200 active:bg-slate-100",
+  dark: "bg-slate-900 text-white active:bg-slate-800",
+  danger: "bg-red-600 text-white active:bg-red-700",
+  lg: "h-14 px-5 text-lg",
+  md: "h-12 px-4 text-base",
+};
+
+export const inputClass =
+  "h-14 w-full rounded-xl border border-slate-300 bg-white px-4 text-lg outline-none transition focus:border-brand-500 focus:ring-4 focus:ring-brand-100 disabled:bg-slate-100";
+
+export function Field({
+  label,
+  hint,
+  children,
+  className,
+}: {
+  label: string;
+  hint?: React.ReactNode;
+  children: React.ReactNode;
+  className?: string;
+}) {
+  return (
+    <label className={cn("block", className)}>
+      <span className="mb-1.5 block text-sm font-semibold text-slate-700">{label}</span>
+      {children}
+      {hint ? <span className="mt-1 block text-sm text-slate-500">{hint}</span> : null}
+    </label>
+  );
+}
+
+export function PageHeader({
+  title,
+  back,
+  action,
+}: {
+  title: string;
+  back?: string;
+  action?: React.ReactNode;
+}) {
+  return (
+    <header className="pt-safe no-print sticky top-0 z-30 bg-slate-900 text-white">
+      <div className="mx-auto flex h-16 max-w-2xl items-center gap-2 px-3">
+        {back ? (
+          <Link href={back} className="grid size-12 place-items-center rounded-full active:bg-white/15" aria-label="Voltar">
+            <ChevronLeft className="size-7" />
+          </Link>
+        ) : (
+          <span className="w-1" />
+        )}
+        <h1 className="flex-1 truncate text-xl font-bold">{title}</h1>
+        {action}
+      </div>
+    </header>
+  );
+}
+
+export function Card({ children, className }: { children: React.ReactNode; className?: string }) {
+  return <section className={cn("rounded-2xl bg-white p-4 shadow-sm ring-1 ring-slate-200", className)}>{children}</section>;
+}
+
+export function Alert({ kind = "error", children }: { kind?: "error" | "success" | "info"; children: React.ReactNode }) {
+  const styles = {
+    error: "bg-red-50 text-red-800 ring-red-200",
+    success: "bg-emerald-50 text-emerald-800 ring-emerald-200",
+    info: "bg-sky-50 text-sky-800 ring-sky-200",
+  }[kind];
+  return <div className={cn("rounded-xl p-3 text-base ring-1", styles)}>{children}</div>;
+}

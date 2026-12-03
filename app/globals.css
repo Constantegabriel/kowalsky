@@ -1,0 +1,56 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-50: #fff7ed;
+  --color-brand-100: #ffedd5;
+  --color-brand-200: #fed7aa;
+  --color-brand-500: #f97316;
+  --color-brand-600: #ea580c;
+  --color-brand-700: #c2410c;
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+html {
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: #f1f5f9;
+  color: #0f172a;
+  overscroll-behavior-y: none;
+}
+
+/* Áreas seguras (notch / barra de gestos) */
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.pt-safe {
+  padding-top: env(safe-area-inset-top);
+}
+
+/* Evita zoom automático do iOS em inputs (precisa de >= 16px) */
+input,
+select,
+textarea {
+  font-size: 16px;
+}
+
+/* Vídeo do html5-qrcode ocupa a área toda */
+.leitor-camera video {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #fff;
+  }
+  @page {
+    margin: 8mm;
+  }
+}
