@@ -453,4 +453,7 @@ grant execute on function public.movimentar_estoque(uuid, tipo_movimentacao, num
 grant execute on function public.finalizar_venda(jsonb, text, numeric, numeric, text, text, boolean) to authenticated;
 grant execute on function public.cancelar_venda(uuid, text) to authenticated;
 
+-- Faz a API do Supabase (PostgREST) enxergar as tabelas/views novas imediatamente
+notify pgrst, 'reload schema';
+
 -- Pronto! ✅
